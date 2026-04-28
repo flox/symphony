@@ -46,11 +46,13 @@ Symphony stops the active agent for that issue and cleans up matching workspaces
 
 ## Prerequisites
 
-We recommend using [mise](https://mise.jdx.dev/) to manage Elixir/Erlang versions.
+We recommend using [flox](https://flox.dev/download) to manage Elixir/Erlang versions.
 
 ```bash
-mise install
-mise exec -- elixir --version
+flox activate -- elixir --version
+Erlang/OTP 28 [erts-16.3.1] [source] [64-bit] [smp:10:10] [ds:10:10:10] [async-threads:1] [jit]
+
+Elixir 1.19.5 (compiled with Erlang/OTP 28)
 ```
 
 ## Run
@@ -58,11 +60,9 @@ mise exec -- elixir --version
 ```bash
 git clone https://github.com/openai/symphony
 cd symphony/elixir
-mise trust
-mise install
-mise exec -- mix setup
-mise exec -- mix build
-mise exec -- ./bin/symphony ./WORKFLOW.md
+flox activate -- mix setup
+flox activate -- mix build
+flox activate -- ./bin/symphony ./WORKFLOW.md
 ```
 
 ## Configuration
